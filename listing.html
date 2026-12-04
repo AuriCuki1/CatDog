@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<div class="page-head"><div class="eyebrow">YOUR LIBRARY</div><h1>{{ title }}</h1></div><div class="panel">{% for r in rows %}<div class="list-row"><a href="{{ url_for('article',slug=r.slug) }}">{{ r.title }}</a><span>{{ r.updated[:10] }}</span></div>{% else %}No watched articles yet.{% endfor %}</div>{% endblock %}

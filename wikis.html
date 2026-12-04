@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Public Wikis — CATDOG{% endblock %}
+{% block crumb %}Public wikis{% endblock %}
+{% block content %}
+<div class="page-head"><div><div class="eyebrow">CATDOG WIKI NETWORK</div><h1>Public wikis</h1><p>Explore community-made websites hosted inside CATDOG.</p></div>{% if current_user.is_authenticated %}<a class="button" href="{{ url_for('wiki_create') }}">＋ Create a wiki</a>{% else %}<a class="button" href="{{ url_for('login_view') }}">Log in to create a wiki</a>{% endif %}</div>
+<div class="wiki-directory">{% for w in wikis %}<a class="wiki-card" href="{{ url_for('public_wiki',slug=w.slug) }}">{% if w.thumbnail %}<img src="{{ url_for('files',stored=w.thumbnail) }}" alt="{{ w.title }} thumbnail">{% else %}<div class="wiki-placeholder">C<span>✦</span>D</div>{% endif %}<div><h2>{{ w.title }}</h2><p>{{ w.description or 'A public wiki hosted on CATDOG.' }}</p><small>By {{ w.owner_name }} · {{ w.page_count }} pages</small></div></a>{% else %}<p>No public wikis yet. Create the first one!</p>{% endfor %}</div>
+{% endblock %}

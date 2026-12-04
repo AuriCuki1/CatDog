@@ -1,0 +1,1 @@
+<!doctype html><html><head><meta charset="utf-8"><title>{{ a.title }} — CATDOG</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head><body class="print-page"><h1>{{ a.title }}</h1><p>CATDOG · {{ a.updated[:10] }}</p><article class="prose">{{ render_wiki(a.body) }}</article><button onclick="window.print()">Print this page</button></body></html>
